@@ -1,0 +1,100 @@
+:root {
+  --bg: #0b0f14;
+  --card: #151c24;
+  --card2: #1b2530;
+  --text: #f2f6fa;
+  --muted: #8fa3b5;
+  --accent: #ffd60a;
+  --green: #30d158;
+  --red: #ff453a;
+  --blue: #0a84ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  padding: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+h1 { font-size: 24px; }
+.demo-badge {
+  background: #5c4300; color: var(--accent);
+  padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+.banner {
+  background: #3a2b00; border: 1px solid #8a6d00; color: #ffe08a;
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; line-height: 1.6; font-size: 15px;
+}
+.connect-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.connect-btn {
+  background: var(--card); color: var(--text); border: 2px solid #2a3644;
+  border-radius: 16px; padding: 14px; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px; font: inherit;
+}
+.connect-btn.connected { border-color: var(--green); }
+.connect-btn.connecting { border-color: var(--accent); }
+.connect-title { font-size: 18px; font-weight: 700; }
+.connect-status { color: var(--muted); font-size: 14px; word-break: break-all; }
+.connect-btn.connected .connect-status { color: var(--green); }
+
+.power-hero {
+  background: var(--card); border-radius: 20px; text-align: center;
+  padding: 18px 10px 14px; margin-bottom: 12px;
+}
+.power-label { color: var(--muted); font-size: 17px; letter-spacing: 2px; }
+.power-value {
+  font-size: clamp(110px, 26vw, 210px); font-weight: 800; line-height: 1.05;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", Consolas, monospace;
+}
+.power-unit { font-size: 0.32em; margin-left: 8px; color: var(--muted); }
+.power-sub { color: var(--muted); font-size: 17px; font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.cell { background: var(--card); border-radius: 16px; padding: 14px 8px; text-align: center; }
+.cell-label { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+.cell-value {
+  font-size: clamp(34px, 7vw, 56px); font-weight: 700;
+  font-variant-numeric: tabular-nums; font-family: "SF Mono", Consolas, monospace;
+}
+.cell-value.hr { color: var(--red); }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+.chart-wrap { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.chart-title { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+#powerChart { width: 100%; height: 180px; display: block; }
+
+.session, .settings { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.session-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; margin-bottom: 14px;
+}
+@media (max-width: 640px) { .session-stats { grid-template-columns: 1fr 1fr; } }
+.stat-label { display: block; color: var(--muted); font-size: 14px; }
+.stat-value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.session-controls { display: flex; gap: 12px; }
+.session-controls button {
+  flex: 1; padding: 16px; font-size: 19px; font-weight: 700; border-radius: 14px;
+  border: none; cursor: pointer; background: var(--card2); color: var(--text); font-family: inherit;
+}
+.session-controls button.primary { background: var(--green); color: #04140a; }
+.session-controls button:disabled { opacity: 0.35; cursor: default; }
+.summary {
+  margin-top: 14px; background: var(--card2); border-radius: 12px; padding: 14px;
+  line-height: 1.9; font-size: 17px; font-variant-numeric: tabular-nums;
+}
+
+.settings h2 { font-size: 19px; margin-bottom: 12px; }
+.settings label {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-top: 1px solid #232f3c; font-size: 17px; gap: 12px;
+}
+.settings input[type="number"], .settings select {
+  background: var(--card2); color: var(--text); border: 1px solid #2a3644;
+  border-radius: 10px; padding: 9px 12px; font-size: 17px; width: 130px; text-align: right;
+}
+.settings input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--green); }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 10px; }

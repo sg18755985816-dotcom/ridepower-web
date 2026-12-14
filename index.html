@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>骑行功率 · RidePower</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>⚡ 骑行功率</h1>
+  <div id="demoBadge" class="demo-badge" hidden>演示模式 · 模拟数据</div>
+</header>
+
+<div id="supportBanner" class="banner" hidden></div>
+
+<section class="connect-bar">
+  <button id="btnTrainer" class="connect-btn">
+    <span class="connect-title">连接骑行台</span>
+    <span id="trainerStatus" class="connect-status">未连接</span>
+  </button>
+  <button id="btnHeartRate" class="connect-btn">
+    <span class="connect-title">连接心率带</span>
+    <span id="heartRateStatus" class="connect-status">未连接</span>
+  </button>
+</section>
+
+<main>
+  <section class="power-hero">
+    <div class="power-label">功率 <span id="smoothLabel">3 秒平均</span></div>
+    <div class="power-value"><span id="powerValue">--</span><span class="power-unit">W</span></div>
+    <div class="power-sub">瞬时 <span id="powerInstant">--</span> W</div>
+  </section>
+
+  <section class="grid">
+    <div class="cell"><div class="cell-label">踏频 rpm</div><div class="cell-value" id="cadenceValue">--</div></div>
+    <div class="cell"><div class="cell-label">速度 km/h</div><div class="cell-value" id="speedValue">--</div></div>
+    <div class="cell"><div class="cell-label">心率 bpm</div><div class="cell-value hr" id="heartRateValue">--</div></div>
+    <div class="cell"><div class="cell-label">阻力档位</div><div class="cell-value" id="resistanceValue">--</div></div>
+  </section>
+
+  <section class="chart-wrap">
+    <div class="chart-title">功率曲线 · 最近 3 分钟</div>
+    <canvas id="powerChart"></canvas>
+  </section>
+
+  <section class="session">
+    <div class="session-stats">
+      <div><span class="stat-label">计时</span><span class="stat-value" id="sessionTime">00:00</span></div>
+      <div><span class="stat-label">平均功率</span><span class="stat-value" id="avgPower">-- W</span></div>
+      <div><span class="stat-label">最大功率</span><span class="stat-value" id="maxPower">-- W</span></div>
+      <div><span class="stat-label">平均心率</span><span class="stat-value" id="avgHeartRate">-- bpm</span></div>
+    </div>
+    <div class="session-controls">
+      <button id="btnStartPause" class="primary">开始记录</button>
+      <button id="btnFinish" disabled>结束</button>
+    </div>
+    <div id="sessionSummary" class="summary" hidden></div>
+  </section>
+
+  <section class="settings">
+    <h2>设置</h2>
+    <label>轮径周长 (mm)
+      <input id="wheelCircumference" type="number" min="1000" max="3000" step="1" value="2096">
+    </label>
+    <label>功率平滑
+      <select id="smoothing">
+        <option value="1">1 秒</option>
+        <option value="3" selected>3 秒</option>
+        <option value="5">5 秒</option>
+        <option value="10">10 秒</option>
+      </select>
+    </label>
+    <label class="check"><input id="keepAwake" type="checkbox" checked> 保持屏幕常亮</label>
+    <label class="check"><input id="demoMode" type="checkbox"> 演示模式（模拟数据）</label>
+    <p class="hint">蓝牙连接需要 HTTPS 或 localhost 环境。iPhone 请用 Bluefy 浏览器打开本页；Windows / Android 用 Chrome。</p>
+  </section>
+</main>
+
+<script src="parsers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
